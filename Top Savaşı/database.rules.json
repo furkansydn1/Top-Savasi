@@ -1,0 +1,32 @@
+{
+  "rules": {
+    ".read": "auth != null",
+    "players": {
+      "$k": {
+        ".write": "auth != null && newData.exists() && (data.exists() || newData.child('uid').val() === auth.uid)",
+        ".validate": "newData.hasChildren(['name', 'uid', 'points', 'games', 'wins'])",
+        "uid": { ".validate": "newData.isString() && (!data.exists() || newData.val() === data.val())" },
+        "name": { ".validate": "newData.isString() && newData.val().length <= 16 && (!data.exists() || newData.val() === data.val() || data.parent().child('uid').val() === auth.uid)" },
+        "points": { ".validate": "newData.isNumber() && (!data.exists() ? newData.val() === 0 : (newData.val() - data.val() <= 5 && newData.val() - data.val() >= -5))" },
+        "games": { ".validate": "newData.isNumber() && (!data.exists() ? newData.val() === 0 : (newData.val() === data.val() || newData.val() === data.val() + 1))" },
+        "wins": { ".validate": "newData.isNumber() && (!data.exists() ? newData.val() === 0 : (newData.val() === data.val() || newData.val() === data.val() + 1))" },
+        "createdAt": { ".validate": "!data.exists() || newData.val() === data.val()" },
+        "$other": { ".validate": false }
+      }
+    },
+    "rooms": {
+      ".indexOn": ["createdAt"],
+      "$r": {
+        ".write": "auth != null",
+        "name": { ".validate": "newData.isString() && newData.val().length <= 24" },
+        "max": { ".validate": "newData.isNumber() && newData.val() >= 2 && newData.val() <= 6" }
+      }
+    },
+    "history": {
+      "$k": {
+        ".indexOn": ["t"],
+        "$r": { ".write": "auth != null && !data.exists() && newData.exists()" }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+/* ODA (LOBİ) EKRANI */
+
+.back { width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--panel); font-size: 28px; line-height: 1; }
+.room-title { font-weight: 700; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.room-body { padding: 14px 14px calc(24px + var(--safe-b)); display: grid; gap: 4px; }
+.countdown { text-align: center; padding: 18px 10px; background: var(--bg2); border-radius: var(--r); border: 2px solid var(--line); }
+.when-label { display: block; color: var(--muted); font-size: 14px; }
+.clock { font: 400 clamp(40px, 13vw, 60px)/1.1 Bungee, sans-serif; color: var(--gold); font-variant-numeric: tabular-nums; }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; }
+.slot { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--panel); min-height: 56px; }
+.slot.open { background: transparent; border: 2px dashed var(--line); color: var(--muted); }
+.slot .nm { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot small { display: block; color: var(--muted); font-size: 12.5px; }
+.slot small.ok { color: var(--up); }
+.pick-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.pick { border: 2px solid transparent; background: var(--panel); border-radius: 14px; padding: 10px 4px 8px; display: grid; justify-items: center; gap: 6px; font-size: 13px; font-weight: 600; min-height: 88px; }
+.pick.on { border-color: var(--gold); background: var(--panel2); }
+.pick-info { margin-top: 10px; padding: 12px 14px; background: var(--panel); border-radius: var(--r); font-size: 14.5px; min-height: 70px; }
+.pick-info b { font-family: Bungee, sans-serif; font-weight: 400; }
+.pick-info .rel { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; color: var(--muted); font-size: 13.5px; }
+.room-actions { display: grid; gap: 10px; margin-top: 14px; }
+
+
+@media (min-width: 600px) { .pick-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+.pick { position: relative; }
+.pick.alt { border-color: #cfe3e0; background: var(--panel2); }
+.pick .badge { position: absolute; top: 6px; right: 8px; width: 20px; height: 20px; border-radius: 50%; background: var(--gold); color: #2a1d00; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.pick .badge.b2 { background: #cfe3e0; }
+.pick-mode { margin: 4px 0 10px; }
+.pick-mode .chip { display: inline-flex; align-items: center; gap: 8px; }
+.pick-info .pm { display: grid; gap: 4px; margin-top: 8px; font-size: 13.5px; }
+.pick-info .plus { color: var(--up); }
+.pick-info .minus { color: var(--down); }
+.slot { position: relative; }
+.slot .kick { margin-left: auto; flex: none; width: 36px; height: 36px; border-radius: 10px; border: 0; background: rgba(255, 90, 60, .18); color: var(--coral); font-size: 20px; font-weight: 700; }

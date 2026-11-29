@@ -1,0 +1,20 @@
+/* PROFİL SEKMESİ */
+.prof-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border-radius: var(--r); background: var(--panel); }
+.prof-head h2 { margin: 0; font: 400 24px Bungee, Rubik, sans-serif; overflow: hidden; text-overflow: ellipsis; }
+.prof-head h2 small { font: 400 14px Rubik, sans-serif; color: var(--muted); }
+.prof-sub { color: var(--muted); font-size: 14px; }
+.prof-pts { font: 400 32px Bungee, sans-serif; }
+.prof-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.stat { display: grid; justify-items: center; padding: 10px 4px; border-radius: 12px; background: var(--panel); }
+.stat b { font: 400 20px Bungee, sans-serif; color: var(--gold); }
+.stat span { font-size: 12.5px; color: var(--muted); }
+.plist { display: grid; gap: 6px; }
+.prow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 9px 12px; border-radius: 12px; background: var(--panel); }
+.prow .n { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prow .n small { color: var(--muted); font-weight: 400; }
+.prow .g { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.prow .p { font-weight: 700; min-width: 34px; text-align: right; }
+.back-me { margin-bottom: 10px; min-height: 40px; }
+.engine { margin-top: 24px; color: var(--muted); font-size: 13px; text-align: center; }
+.engine b { color: var(--ink); letter-spacing: 1px; }
+.rrow { cursor: pointer; }
