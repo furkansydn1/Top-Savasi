@@ -116,12 +116,15 @@ export class FirebaseBackend {
   /** oda üzerinde transaction; fn hata metni dönerse iptal edilir ve hata fırlatılır */
   async tx(id, fn, throwErr = true) {
     let why = '';
+    // applyLocally:false ÖNEMLİ: sunucu onaylamadan önce kendi denemesini ekrana yansıtmasın.
+    // Yoksa iki telefon aynı anda maçı başlatmaya çalışınca her biri kendi tohumuyla
+    // (farklı maç) başlar, sunucu sadece birini kabul etse bile.
     const res = await this.m.runTransaction(this.r('rooms/' + id), (cur) => {
       if (!cur) return cur; // önbellek boşsa sunucudan gerçek veriyle tekrar çağrılır
       const err = fn(cur);
       if (err) { why = err; return undefined; }
       return cur;
-    });
+    }, { applyLocally: false });
     if (!res.committed && why && throwErr) throw new Error(why);
     return res.committed;
   }
