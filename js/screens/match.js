@@ -10,7 +10,7 @@ import { Renderer } from '../render/renderer.js';
 import { showResults, hideResults } from './results.js';
 import { playEvent, SFX, isMuted, setMuted, unlock } from '../audio/sfx.js';
 
-let renderer = null, M = null;
+let renderer = null, M = null, roomUnsub = null;
 
 function open(room, replay = false) {
   if (room.seed === undefined || !room.chars) { go('home'); return; }
@@ -43,9 +43,19 @@ function open(room, replay = false) {
     push([ballEl(room.chars[S.me.key], 's'), msg]);
   }
   M.raf = requestAnimationFrame(loop);
+  // canlı maçta odayı dinle: sunucudaki tohum/başlangıç bizimkinden farklıysa (yarış durumu)
+  // sunucudakiyle baştan kur — herkes aynı maçı izlesin
+  if (!replay) {
+    const myRoom = M.room;
+    roomUnsub = S.be.onRoom(room.id, (r) => {
+      if (!M || M.room !== myRoom || !r || r.seed === undefined) return;
+      if (r.seed !== myRoom.seed || r.matchStart !== myRoom.matchStart) open(r);
+    });
+  }
 }
 
 function stop() {
+  if (roomUnsub) { roomUnsub(); roomUnsub = null; }
   if (M) { cancelAnimationFrame(M.raf); M = null; }
   hideResults();
 }
