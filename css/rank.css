@@ -1,0 +1,26 @@
+/* SIRALAMA SEKMESİ */
+
+.podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 8px; margin: 6px 0 16px; }
+.pod { text-align: center; border-radius: var(--r) var(--r) 6px 6px; padding: 12px 6px; background: var(--panel); }
+.pod .n { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pod .p { font: 400 22px Bungee, sans-serif; color: var(--gold); }
+.pod .medal { font: 400 28px Bungee, sans-serif; }
+.pod.p1 { padding-top: 28px; background: linear-gradient(180deg, rgba(255, 207, 63, .3), var(--panel)); order: 2; }
+.pod.p2 { padding-top: 18px; order: 1; }
+.pod.p3 { order: 3; }
+.pod.p1 .medal { color: var(--gold); } .pod.p2 .medal { color: #cfe3e0; } .pod.p3 .medal { color: #e09a6b; }
+.rank-list { display: grid; gap: 6px; }
+.rrow { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--panel); }
+.rrow.me { outline: 2px solid var(--gold); }
+.rrow .i { font-weight: 700; color: var(--muted); text-align: center; }
+.rrow .n { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rrow .n small { color: var(--muted); font-weight: 400; }
+.rrow .g { color: var(--muted); font-size: 13px; text-align: right; white-space: nowrap; }
+.rrow .p { font-weight: 700; text-align: right; min-width: 44px; white-space: nowrap; }
+.pos { color: var(--up); } .neg { color: var(--down); }
+.explain { margin-top: 18px; background: var(--panel); border-radius: var(--r); padding: 12px 14px; }
+.explain summary { font-weight: 600; cursor: pointer; min-height: 28px; }
+.explain p { color: var(--muted); font-size: 14px; }
+.pts { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.pts th, .pts td { padding: 6px 2px; text-align: center; border-top: 1px solid var(--line); white-space: nowrap; }
+.pts td:first-child, .pts th:first-child { text-align: left; }

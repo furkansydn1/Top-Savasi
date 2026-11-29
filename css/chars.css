@@ -1,0 +1,17 @@
+/* KARAKTERLER SEKMESİ */
+
+.cycle { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; padding: 14px 8px; background: var(--bg2); border-radius: var(--r); }
+.cycle .arr { color: var(--coral); font-weight: 700; }
+.char-cards { display: grid; gap: 10px; margin-top: 14px; }
+.ccard { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; padding: 14px; background: var(--panel); border-radius: var(--r); border-left: 5px solid var(--c); }
+.ccard h3 { margin: 0; font: 400 19px Bungee, sans-serif; }
+.ccard p { margin: 0; color: var(--muted); font-size: 14.5px; grid-column: 1 / -1; }
+.ccard .rel { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px; }
+.ccard .rel span { display: inline-flex; align-items: center; gap: 6px; }
+.stats { display: grid; gap: 3px; font-size: 12px; color: var(--muted); }
+.bar { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 6px; align-items: center; }
+.bar i { display: block; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.bar i b { display: block; height: 100%; background: var(--c); }
+.ccard .pm { grid-column: 1 / -1; display: grid; gap: 3px; font-size: 14px; }
+.ccard .plus { color: var(--up); }
+.ccard .minus { color: var(--down); }

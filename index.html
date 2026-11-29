@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<!-- Ekranların HTML iskeleti. Davranış: js/screens/<ekran>.js, görünüm: css/<ekran>.css (bkz. AI_REHBER.md) -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2a2d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Top Savaşı">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/ui/icon-64.png">
+<link rel="apple-touch-icon" href="assets/ui/icon-180.png">
+<title>Top Savaşı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/login.css">
+<link rel="stylesheet" href="css/arena-list.css">
+<link rel="stylesheet" href="css/rank.css">
+<link rel="stylesheet" href="css/chars.css">
+<link rel="stylesheet" href="css/room.css">
+<link rel="stylesheet" href="css/match.css">
+<link rel="stylesheet" href="css/modal.css">
+<link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- GİRİŞ -->
+  <section id="scr-login" class="screen">
+    <div class="login-hero">
+      <canvas id="hero-cv" aria-hidden="true"></canvas>
+    </div>
+    <div class="login-box">
+      <h1 class="logo">Top<br>Savaşı</h1>
+      <p class="lead">Karakterini gizlice seç, topların kendi kendine kapışmasını izle. Antine denk gelmemek için dua et.</p>
+      <form id="login-form" class="stack-form" autocomplete="off">
+        <label>Takma ad
+          <input id="in-name" maxlength="16" required placeholder="Örn. Furkan">
+        </label>
+        <label>4 haneli PIN
+          <input id="in-pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="••••">
+        </label>
+        <p class="hint">İlk girişte bu isim senin olur, sonraki girişlerde aynı PIN'i kullan.</p>
+        <p id="login-err" class="err" hidden></p>
+        <button class="btn btn-big" type="submit">Arenaya gir</button>
+      </form>
+      <p id="mode-note" class="mode-note"></p>
+    </div>
+  </section>
+
+  <!-- ANA EKRAN -->
+  <section id="scr-home" class="screen" hidden>
+    <header class="topbar">
+      <span class="logo-sm">Top Savaşı</span>
+      <span id="mode-pill" class="pill"></span>
+      <button id="me-chip" class="me-chip" type="button" title="Çıkış"></button>
+    </header>
+
+    <main class="tabs">
+      <div id="tab-arena" class="tab">
+        <button id="btn-create" class="create-card" type="button">
+          <span class="plus">+</span>
+          <span><b>Oda kur</b><small>1v1'den 6 kişilik kapışmaya, başlama saatini sen seç</small></span>
+        </button>
+        <h2 class="sec">Açık odalar</h2>
+        <div id="list-open" class="room-list"></div>
+        <h2 class="sec">Canlı maçlar</h2>
+        <div id="list-live" class="room-list"></div>
+        <h2 class="sec">Son biten maçlar</h2>
+        <div id="list-done" class="room-list"></div>
+      </div>
+
+      <div id="tab-rank" class="tab" hidden>
+        <div id="podium" class="podium"></div>
+        <div id="rank-list" class="rank-list"></div>
+        <details class="explain">
+          <summary>Puanlar nasıl hesaplanıyor?</summary>
+          <p>Kişi sayısı + 1 − 2 × sıran. Her maçta dağıtılan puanların toplamı sıfırdır, yani çok maç oynamak tek başına puan getirmez.</p>
+          <table class="pts">
+            <tr><th>Oda</th><th>1.</th><th>2.</th><th>3.</th><th>4.</th><th>5.</th><th>6.</th></tr>
+            <tr><td>1v1</td><td>+1</td><td>−1</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>3 kişi</td><td>+2</td><td>0</td><td>−2</td><td></td><td></td><td></td></tr>
+            <tr><td>4 kişi</td><td>+3</td><td>+1</td><td>−1</td><td>−3</td><td></td><td></td></tr>
+            <tr><td>6 kişi</td><td>+5</td><td>+3</td><td>+1</td><td>−1</td><td>−3</td><td>−5</td></tr>
+          </table>
+        </details>
+      </div>
+
+      <div id="tab-profile" class="tab" hidden>
+        <div id="profile"></div>
+      </div>
+
+      <div id="tab-chars" class="tab" hidden>
+        <h2 class="sec">Anti zinciri</h2>
+        <p class="hint">Ok yönündeki karakteri ezer: ona biraz daha fazla hasar verir, ondan biraz daha az alır. Antine denk gelmek dezavantaj, ama kesin yenilgi değil.</p>
+        <div id="cycle" class="cycle"></div>
+        <div id="char-cards" class="char-cards"></div>
+      </div>
+    </main>
+
+    <nav class="tabbar">
+      <button data-tab="arena" class="on" type="button">Arena</button>
+      <button data-tab="rank" type="button">Sıralama</button>
+      <button data-tab="chars" type="button">Karakterler</button>
+      <button data-tab="profile" type="button">Profil</button>
+    </nav>
+  </section>
+
+  <!-- ODA (lobi) -->
+  <section id="scr-room" class="screen" hidden>
+    <header class="topbar">
+      <button class="back" data-back type="button" aria-label="Geri">‹</button>
+      <span id="room-title" class="room-title"></span>
+      <span id="room-size" class="pill"></span>
+    </header>
+    <div class="room-body">
+      <div class="countdown">
+        <span id="room-when" class="when-label"></span>
+        <span id="room-clock" class="clock"></span>
+      </div>
+      <div id="slots" class="slots"></div>
+      <div id="pick-area">
+        <h2 class="sec">Karakterini seç <small>(rakipler maç başlayınca görür)</small></h2>
+        <p class="hint">Aynı maçta iki kişi aynı karakteri alamaz. Ana seçimin çakışırsa kura çekilir, kaybeden yedeğini alır.</p>
+        <div id="pick-mode" class="chips pick-mode"></div>
+        <div id="pick-grid" class="pick-grid"></div>
+        <div id="pick-info" class="pick-info"></div>
+      </div>
+      <div id="room-actions" class="room-actions"></div>
+    </div>
+  </section>
+
+  <!-- MAÇ -->
+  <section id="scr-match" class="screen" hidden>
+    <header class="topbar">
+      <button class="back" data-back type="button" aria-label="Geri">‹</button>
+      <span id="match-title" class="room-title"></span>
+      <button id="btn-sound" class="sound-btn" type="button"></button>
+      <span id="match-badge" class="pill live"></span>
+    </header>
+    <div class="match-body">
+      <div class="arena-wrap"><canvas id="arena"></canvas>
+        <div id="match-clock" class="match-clock"></div>
+      </div>
+      <div id="feed" class="feed" aria-live="polite"></div>
+      <div id="hp-list" class="hp-list"></div>
+    </div>
+    <div id="results" class="results" hidden>
+      <div class="results-card">
+        <h2 id="res-title">Maç bitti</h2>
+        <ol id="res-list" class="res-list"></ol>
+        <div class="res-actions">
+          <button id="res-replay" class="btn btn-ghost" type="button">Tekrar izle</button>
+          <button id="res-home" class="btn" type="button">Arenaya dön</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ODA KUR -->
+  <div id="modal-create" class="modal" hidden>
+    <form id="create-form" class="sheet">
+      <h2>Oda kur</h2>
+      <label>Oda adı <input id="c-name" maxlength="24" required></label>
+      <fieldset>
+        <legend>Kaç kişilik?</legend>
+        <div class="chips" id="c-size"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Ne zaman başlasın?</legend>
+        <div class="chips" id="c-when"></div>
+        <input id="c-time" type="time" hidden>
+      </fieldset>
+      <p class="hint">Oda dolar ve herkes karakterini seçerse beklemeden başlar. Süre dolunca en az 2 kişi varsa başlar, seçim yapmayana rastgele karakter düşer.</p>
+      <div class="res-actions">
+        <button type="button" class="btn btn-ghost" data-close>Vazgeç</button>
+        <button type="submit" class="btn">Odayı aç</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

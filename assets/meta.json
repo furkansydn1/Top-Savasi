@@ -1,0 +1,257 @@
+{
+ "elektrik.hit": {
+  "file": "assets/fx/elektrik-hit.png",
+  "count": 12,
+  "cols": 8,
+  "rows": 2,
+  "fps": 24,
+  "loop": false,
+  "fw": 244,
+  "fh": 320,
+  "anchor": [
+   0.505,
+   0.519
+  ],
+  "bytes": 219760
+ },
+ "elektrik.charged": {
+  "file": "assets/fx/elektrik-charged.png",
+  "count": 12,
+  "cols": 8,
+  "rows": 2,
+  "fps": 14,
+  "loop": true,
+  "fw": 256,
+  "fh": 222,
+  "anchor": [
+   0.498,
+   0.431
+  ],
+  "bytes": 630622
+ },
+ "kalkan.block": {
+  "file": "assets/fx/kalkan-block.png",
+  "count": 7,
+  "cols": 7,
+  "rows": 1,
+  "fps": 24,
+  "loop": false,
+  "fw": 170,
+  "fh": 128,
+  "anchor": [
+   0.476,
+   0.828
+  ],
+  "bytes": 32200
+ },
+ "ates.hit": {
+  "file": "assets/fx/ates-hit.png",
+  "count": 9,
+  "cols": 9,
+  "rows": 1,
+  "fps": 24,
+  "loop": false,
+  "fw": 171,
+  "fh": 160,
+  "anchor": [
+   0.497,
+   0.5
+  ],
+  "bytes": 58975
+ },
+ "ates.aura": {
+  "file": "assets/fx/ates-aura.png",
+  "count": 7,
+  "cols": 7,
+  "rows": 1,
+  "fps": 12,
+  "loop": true,
+  "fw": 86,
+  "fh": 192,
+  "anchor": [
+   0.497,
+   0.506
+  ],
+  "bytes": 75904
+ },
+ "ates.overheat": {
+  "file": "assets/fx/ates-overheat.png",
+  "count": 12,
+  "cols": 6,
+  "rows": 2,
+  "fps": 20,
+  "loop": false,
+  "fw": 320,
+  "fh": 307,
+  "anchor": [
+   0.481,
+   0.48
+  ],
+  "bytes": 452082
+ },
+ "ates.overheatAura": {
+  "file": "assets/fx/ates-overheatAura.png",
+  "count": 8,
+  "cols": 8,
+  "rows": 1,
+  "fps": 12,
+  "loop": true,
+  "fw": 256,
+  "fh": 227,
+  "anchor": [
+   0.502,
+   0.449
+  ],
+  "bytes": 261068
+ },
+ "yanma.flame": {
+  "file": "assets/fx/yanma-flame.png",
+  "count": 8,
+  "cols": 8,
+  "rows": 1,
+  "fps": 12,
+  "loop": true,
+  "fw": 81,
+  "fh": 160,
+  "anchor": [
+   0.543,
+   0.582
+  ],
+  "bytes": 55415
+ },
+ "buz.hit": {
+  "file": "assets/fx/buz-hit.png",
+  "count": 7,
+  "cols": 7,
+  "rows": 1,
+  "fps": 20,
+  "loop": false,
+  "fw": 256,
+  "fh": 230,
+  "anchor": [
+   0.512,
+   0.103
+  ],
+  "bytes": 196641
+ },
+ "donma.hit": {
+  "file": "assets/fx/donma-hit.png",
+  "count": 9,
+  "cols": 9,
+  "rows": 1,
+  "fps": 24,
+  "loop": false,
+  "fw": 185,
+  "fh": 176,
+  "anchor": [
+   0.497,
+   0.5
+  ],
+  "bytes": 61079
+ },
+ "donma.block": {
+  "file": "assets/fx/donma-block.png",
+  "count": 8,
+  "cols": 8,
+  "rows": 1,
+  "fps": 10,
+  "loop": true,
+  "fw": 256,
+  "fh": 225,
+  "anchor": [
+   0.501,
+   0.447
+  ],
+  "bytes": 228626
+ },
+ "ruzgar.dodge": {
+  "file": "assets/fx/ruzgar-dodge.png",
+  "count": 9,
+  "cols": 9,
+  "rows": 1,
+  "fps": 26,
+  "loop": false,
+  "fw": 224,
+  "fh": 149,
+  "anchor": [
+   0.468,
+   0.908
+  ],
+  "bytes": 66280
+ },
+ "zehir.hit": {
+  "file": "assets/fx/zehir-hit.png",
+  "count": 9,
+  "cols": 9,
+  "rows": 1,
+  "fps": 24,
+  "loop": false,
+  "fw": 171,
+  "fh": 168,
+  "anchor": [
+   0.52,
+   0.649
+  ],
+  "bytes": 85658
+ },
+ "zehir.aura": {
+  "file": "assets/fx/zehir-aura.png",
+  "count": 6,
+  "cols": 6,
+  "rows": 1,
+  "fps": 10,
+  "loop": true,
+  "fw": 85,
+  "fh": 160,
+  "anchor": [
+   0.5,
+   0.601
+  ],
+  "bytes": 51693
+ },
+ "vampir.heal": {
+  "file": "assets/fx/vampir-heal.png",
+  "count": 12,
+  "cols": 11,
+  "rows": 2,
+  "fps": 18,
+  "loop": false,
+  "fw": 174,
+  "fh": 256,
+  "anchor": [
+   0.5,
+   0.533
+  ],
+  "bytes": 496792
+ },
+ "diken.spike": {
+  "file": "assets/fx/diken-spike.png",
+  "count": 12,
+  "cols": 8,
+  "rows": 2,
+  "fps": 26,
+  "loop": false,
+  "fw": 256,
+  "fh": 191,
+  "anchor": [
+   0.487,
+   0.52
+  ],
+  "bytes": 92390
+ },
+ "death.explosion": {
+  "file": "assets/fx/death-explosion.png",
+  "count": 8,
+  "cols": 8,
+  "rows": 1,
+  "fps": 18,
+  "loop": false,
+  "fw": 239,
+  "fh": 242,
+  "anchor": [
+   0.498,
+   0.5
+  ],
+  "bytes": 77014
+ }
+}
